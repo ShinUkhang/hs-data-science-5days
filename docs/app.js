@@ -121,26 +121,30 @@ const LESSONS = [
 const DATASETS = [
   {
     name: 'seoul_temp.csv',
-    size: '13,149일 · 1990~2025',
-    desc: '모든 학생이 자신의 진짜 생일(MM-DD)을 분석할 수 있는 36년치 서울 일별 기온 데이터입니다. 5건의 의도적 결측치와 완만한 온난화 추세가 반영되어 있습니다.',
+    size: '교육용 시뮬레이션 · 13,149일',
+    source: '참고 포맷: 기상청 기상자료개방포털 (data.kma.go.kr, 서울 108번)',
+    desc: '기상청 서울 일별 기온 데이터 구조와 대표 극값(2018-08-01 39.6℃ 등)·계절 곡선을 바탕으로 제작한 교육용 시뮬레이션 데이터입니다. 모든 학생의 생일 분석과 결측치(5건) 학습이 가능합니다.',
     path: 'data/seoul_temp.csv'
   },
   {
     name: 'korea_population_2025.csv',
-    size: '12개 지역 · 0~100세 남녀',
-    desc: '신림동(청년), 대치1동(학군 쌍봉), 동탄2동(대규모 신도시), 해남 현산면(초고령) 등 특성이 뚜렷한 12개 행정구역 데이터로 정규화의 필요성을 극명하게 체험합니다.',
+    size: '교육용 시뮬레이션 · 12개 지역',
+    source: '참고 포맷: 행정안전부 주민등록 인구통계 (jumin.mois.go.kr)',
+    desc: '행정안전부 1세 단위 남녀 인구통계 구조를 바탕으로 신림동·대치1동·동탄2동·해남 현산면 등 12개 지역의 인구 구조 특성을 모델링한 교육용 시뮬레이션 데이터입니다.',
     path: 'data/korea_population_2025.csv'
   },
   {
     name: 'seoul_subway_2025.csv',
-    size: '29개 역-호선 · 04~23시',
-    desc: '주거지·업무지구·상권·교통허브의 하루 리듬을 담았으며, 강남·여의도·잠실·서울역 환승 분리 구조로 dict 집계의 위력을 경험할 수 있습니다.',
+    size: '교육용 시뮬레이션 · 29개 역-호선',
+    source: '참고 포맷: 티머니 교통통계자료실 / 서울 열린데이터광장 (data.seoul.go.kr)',
+    desc: '지하철 시간대별 승·하차 통계 구조를 바탕으로 주거지·업무지구·상권 리듬과 환승역 분리(강남·여의도 등)를 모델링한 교육용 시뮬레이션 데이터입니다.',
     path: 'data/seoul_subway_2025.csv'
   },
   {
     name: 'school_life_survey.csv',
-    size: '고등학생 120명 · 12개 속성',
-    desc: '5차시 미니 프로젝트용 데이터입니다. 학년, 통학시간, 평일·주말 수면, 스마트폰, 공부, 운동, 아침식사, 스트레스, 만족도와 3건의 결측치가 포함되어 있습니다.',
+    size: '교육용 가상 설문 · 120명',
+    source: '출처: 5차시 PPDAC 미니 프로젝트용 자체 제작 가상 데이터',
+    desc: '고등학생의 통학·수면·스마트폰·공부·운동·아침식사·스트레스·만족도 관계를 탐구할 수 있도록 제작한 교육용 가상 설문 데이터(결측치 3건 포함)입니다.',
     path: 'data/school_life_survey.csv'
   }
 ];
@@ -202,6 +206,7 @@ function renderDatasets() {
         <h3>${d.name}</h3>
         <span class="ds-size">${d.size}</span>
       </div>
+      <p style="font-size:0.83rem;color:#0f766e;font-weight:700;margin-bottom:6px;">📌 ${d.source}</p>
       <p>${d.desc}</p>
       <a class="ds-link" href="${githubUrl(d.path)}" target="_blank" rel="noopener">CSV 파일 보기 / 다운로드 →</a>
     </article>
