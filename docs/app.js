@@ -36,6 +36,7 @@ const LESSONS = [
     teacherNb: 'notebooks/teacher/01_기온데이터_알고리즘탐색_정답.ipynb',
     lessonDoc: 'lessons/lesson-01-temperature-thinking.md',
     worksheetDoc: 'worksheets/01_사고력활동지_1차시_기온탐색.md',
+    aiCards: '카드 1 가장 더웠던 날 · 카드 9 가장 추웠던 날 · 카드 2 폭염일수 비교',
     timeline: [
       { time: '도입 (15분)', desc: '언플러그드: 5일치 기온에서 포스트잇 2장으로 최댓값 찾는 알고리즘 언어화' },
       { time: '전개 1 (30분)', desc: 'PRIMM(P-R-I): 문자열 vs 숫자 비교, 실제 기상청 결측치(2017-10-12·2022-08-08 폭우일) 방어 코드' },
@@ -54,6 +55,7 @@ const LESSONS = [
     teacherNb: 'notebooks/teacher/02_내생일기온_시각화스토리_정답.ipynb',
     lessonDoc: 'lessons/lesson-02-visualization-story.md',
     worksheetDoc: 'worksheets/02_사고력활동지_2차시_시각화해석.md',
+    aiCards: '카드 3 광복절 기온은 꾸준히 올랐을까?',
     timeline: [
       { time: '도입 (15분)', desc: '언플러그드: 연평균 15℃인 두 도시의 함정 + 질문 목적별 그래프 선택 퀴즈' },
       { time: '전개 1 (30분)', desc: 'PRIMM(P-R-I): split("-") 예측, Colab 한글 폰트, 최근 10년 광복절 실제 기온 추세' },
@@ -72,6 +74,7 @@ const LESSONS = [
     teacherNb: 'notebooks/teacher/03_우리동네_인구구조분석_정답.ipynb',
     lessonDoc: 'lessons/lesson-03-population-structure.md',
     worksheetDoc: 'worksheets/03_사고력활동지_3차시_인구비교.md',
+    aiCards: '카드 4 전국 고령화율 TOP 5 · 카드 5 사직동 고령 비율',
     timeline: [
       { time: '도입 (15분)', desc: '언플러그드: 동탄4동(4.9%) vs 해남 현산면(54.9%) 65세 이상 인구 착시 깨기' },
       { time: '전개 1 (30분)', desc: 'PRIMM(P-R-I): 전국 3,922개 동네 검색, 배화여고 소재 종로구 사직동(23.1%) 항아리 그래프' },
@@ -90,6 +93,7 @@ const LESSONS = [
     teacherNb: 'notebooks/teacher/04_지하철데이터_패턴찾기_정답.ipynb',
     lessonDoc: 'lessons/lesson-04-subway-patterns.md',
     worksheetDoc: 'worksheets/04_사고력활동지_4차시_지하철패턴.md',
+    aiCards: '카드 6 환승역 합치기',
     timeline: [
       { time: '도입 (15분)', desc: '언플러그드: 배화여고 앞 경복궁(86.8%) vs 한 정거장 옆 독립문(52.5%) 추리' },
       { time: '전개 1 (30분)', desc: 'Part 1 (2026-11): 환승역 dict 합산으로 08시 하차 2~5위(시청·서울역·여의도·선릉) 전원 교체!' },
@@ -108,6 +112,7 @@ const LESSONS = [
     teacherNb: 'notebooks/teacher/05_미니프로젝트_PPDAC완주_정답.ipynb',
     lessonDoc: 'lessons/lesson-05-mini-project-and-beyond.md',
     worksheetDoc: 'worksheets/05_PPDAC_미니프로젝트_기획서_및_루브릭.md',
+    aiCards: '카드 7 2015년 지하철 이용객은 몇 명? · 카드 8 2026년에 이용이 줄었을까?',
     timeline: [
       { time: '도입 (15분)', desc: '언플러그드: 소표본 착시(공평동 소유자 1명) & 법정동(83개) vs 행정동(17개) 통합 발상' },
       { time: '전개 1 (30분)', desc: '종로구 필운동·서촌 반려동물 분석 + 종로구 [고령화율 지도 vs 100명당 반려동물 지도] 레이어 비교 & 내 추천 동네!' },
@@ -195,6 +200,12 @@ function renderLesson(index) {
           </div>
         `).join('')}
       </div>
+    </div>
+
+    <div class="ai-cards">
+      <strong>🤖 제미나이 코드 검증 카드</strong>
+      <p>${l.aiCards}</p>
+      <span>제미나이가 제시한 코드를 실행 전에 예측하고, 직접 실행해 맞는지 틀렸는지 근거와 함께 판단해 보세요. 카드는 학생용 Colab의 해당 실습 바로 아래에 있습니다.</span>
     </div>
 
     <div class="lp-links">
