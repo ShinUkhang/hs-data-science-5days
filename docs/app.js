@@ -211,6 +211,7 @@ function renderLesson(index) {
     <div class="lp-links">
       <a href="${githubUrl(l.lessonDoc)}" target="_blank" rel="noopener">📄 교사용 상세 교안 보기 →</a>
       <a href="${githubUrl(l.worksheetDoc)}" target="_blank" rel="noopener">📝 학생용 사고력 활동지 보기 →</a>
+      <a href="${githubUrl(`worksheets/print/0${index + 1}_생각기록검증_${index + 1}차시.pdf`)}" target="_blank" rel="noopener">🖨️ 인쇄용 생각·기록·검증 활동지(PDF) →</a>
     </div>
   `;
 }
