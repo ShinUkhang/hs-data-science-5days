@@ -111,6 +111,8 @@ def code_box(doc, code):
         if i: p = c.add_paragraph(); p.paragraph_format.space_after = Pt(0)
         p.paragraph_format.line_spacing = 1.0
         r = p.add_run(line if line else ' '); set_font(r, MONO, 8.5)
+        rf = r._element.get_or_add_rPr().find(qn('w:rFonts'))
+        rf.set(qn('w:ascii'), 'Courier New'); rf.set(qn('w:hAnsi'), 'Courier New')  # '=='가 한 글자로 합쳐 보이지 않게
     spacer(doc, 3)
 
 
