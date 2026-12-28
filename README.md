@@ -1,6 +1,6 @@
 # 📊 파이썬으로 배우는 데이터 과학 — 배화여고 겨울방학 데이터 특강
 
-> **배화여고 겨울방학 데이터 특강 (100분 × 5차시 = 총 500분)**  
+> **배화여고 겨울방학 데이터 특강 (100분 × 6차시 = 총 600분)**  
 > 🌐 **수업 홈페이지**: https://shinukhang.github.io/hs-data-science-5days/  
 > 기반 교재: 송석리·이현아, 《모두의 데이터 분석 with 파이썬》(길벗)  
 > 이론적 토대: **2022 개정 교육과정 〈데이터 과학〉** · **PPDAC 탐구 주기** · **PRIMM 학습 모형** · **한국교원대학교 및 한국컴퓨터교육학회(KACE) 최신 연구**
@@ -17,7 +17,7 @@
 
 ---
 
-## 📚 5차시 커리큘럼 & Google Colab 바로 열기
+## 📚 6차시 커리큘럼 & Google Colab 바로 열기
 
 | 차시 | 주제 (100분) | 핵심 '생각하는 원리' & 지도 시각화 | 교사용 교안 | 활동지 | 학생용 Colab | 정답 Colab |
 | :---: | :--- | :--- | :---: | :---: | :---: | :---: |
@@ -26,6 +26,7 @@
 | **3차시** | **공정하게 비교하는 법**<br>전국 3,922개 동네 인구 | 정규화(비율 %) · 0명 방어 · 🗺️ **서울 25개 구 연령 Choropleth 지도** | [교안](lessons/lesson-03-population-structure.md) | [활동지](worksheets/03_사고력활동지_3차시_인구비교.md) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ShinUkhang/hs-data-science-5days/blob/main/notebooks/student/03_%EC%9A%B0%EB%A6%AC%EB%8F%99%EB%84%A4_%EC%9D%B8%EA%B5%AC%EA%B5%AC%EC%A1%B0%EB%B6%84%EC%84%9D_%ED%95%99%EC%83%9D%EC%9A%A9.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ShinUkhang/hs-data-science-5days/blob/main/notebooks/teacher/03_%EC%9A%B0%EB%A6%AC%EB%8F%99%EB%84%A4_%EC%9D%B8%EA%B5%AC%EA%B5%AC%EC%A1%B0%EB%B6%84%EC%84%9D_%EC%A0%95%EB%8B%B5.ipynb) |
 | **4차시** | **12년 도시의 역사를 읽다**<br>서울 지하철 집계 & 성장률 | 환승역 `dict` 반전 · 광화문 12년 · 🗺️ **517개 역 성장률 색상 지도** | [교안](lessons/lesson-04-subway-patterns.md) | [활동지](worksheets/04_사고력활동지_4차시_지하철패턴.md) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ShinUkhang/hs-data-science-5days/blob/main/notebooks/student/04_%EC%A7%80%ED%95%98%EC%B2%A0%EB%8D%B0%EC%9D%B4%ED%84%B0_%ED%8C%A8%ED%84%B4%EC%B0%BE%EA%B8%B0_%ED%95%99%EC%83%9D%EC%9A%A9.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ShinUkhang/hs-data-science-5days/blob/main/notebooks/teacher/04_%EC%A7%80%ED%95%98%EC%B2%A0%EB%8D%B0%EC%9D%B4%ED%84%B0_%ED%8C%A8%ED%84%B4%EC%B0%BE%EA%B8%B0_%EC%A0%95%EB%8B%B5.ipynb) |
 | **5차시** | **나만의 PPDAC 프로젝트**<br>종로구 [인구 vs 애견] & `pandas` | 소표본 착시 · 🗺️ **종로구 17개 동 [인구 vs 애견] 레이어 지도** · `pandas` 3줄 | [교안](lessons/lesson-05-mini-project-and-beyond.md) | [기획서](worksheets/05_PPDAC_미니프로젝트_기획서_및_루브릭.md) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ShinUkhang/hs-data-science-5days/blob/main/notebooks/student/05_%EB%AF%B8%EB%8B%88%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8_PPDAC%EC%99%84%EC%A3%BC_%ED%95%99%EC%83%9D%EC%9A%A9.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ShinUkhang/hs-data-science-5days/blob/main/notebooks/teacher/05_%EB%AF%B8%EB%8B%88%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8_PPDAC%EC%99%84%EC%A3%BC_%EC%A0%95%EB%8B%B5.ipynb) |
+| **6차시** | **자료를 엮어 바라보기**<br>네 자료 종합 & 인사이트 카드 | 연결(같은 때·같은 곳) · 쪼개기와 엮기 · 그럴듯한 가설 의심하기 | [교안](lessons/lesson-06-connecting-data.md) | [활동지](worksheets/06_사고력활동지_6차시_자료엮기.md) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ShinUkhang/hs-data-science-5days/blob/main/notebooks/student/06_%EC%9E%90%EB%A3%8C%EB%A5%BC_%EC%97%AE%EC%96%B4_%EB%B0%94%EB%9D%BC%EB%B3%B4%EA%B8%B0_%ED%95%99%EC%83%9D%EC%9A%A9.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ShinUkhang/hs-data-science-5days/blob/main/notebooks/teacher/06_%EC%9E%90%EB%A3%8C%EB%A5%BC_%EC%97%AE%EC%96%B4_%EB%B0%94%EB%9D%BC%EB%B3%B4%EA%B8%B0_%EC%A0%95%EB%8B%B5.ipynb) |
 
 ---
 

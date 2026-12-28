@@ -146,8 +146,30 @@ def grid(doc, widths, head, rows, height_cm, size=10):
     spacer(doc, 5)
 
 
+def build_back_connect(doc):
+    """6차시 뒷면: 엮기 표 + 실험 기록 + 인사이트 카드"""
+    p = para(doc, '6차시 뒷면  쪼개고 · 엮고 · 의심하기', size=15, bold=True, color='1E3A8A', space_after=2)
+    p.paragraph_format.page_break_before = True
+    para(doc, '“함께 움직인다고 해서 원인은 아니다. 그럴듯할수록 먼저 시험한다.”', size=9.5, bold=True, color='0F766E', space_after=5)
+    section_bar(doc, '5', '무엇으로 이을까?', '수업을 시작할 때 화면을 덮고 먼저 적어요 (10분)', 'BE185D')
+    grid(doc, [4.2, 3.0, 5.4, 5.4], ['이을 자료', '이을 수 있나?', '열쇠 (같은 때 / 같은 곳)', '더 필요한 것'],
+         [[a, 'O  /  X', '', ''] for a in ('기온 + 지하철', '인구 + 지하철', '인구 + 반려동물', '기온 + 반려동물')], 0.8)
+    section_bar(doc, '6', '실험 기록', '예상을 먼저 적고 실행해요', '4338CA')
+    grid(doc, [5.8, 3.6, 3.6, 5.0], ['활동', '내 예상', '결과 (숫자)', '“어?” 한 점'],
+         [['지하철 회복: 전체 / 심야', '', '         /', ''], ['내가 고른 역: ____________', '', '         /', ''],
+          ['구의 나이 × 지하철 시간', '', '', ''], ['기온 × 지하철 (그대로 비교)', '', '', ''], ['기온 × 지하철 (같은 달끼리)', '', '', '']], 0.9)
+    write_box(doc, '마지막 두 줄은 데이터가 같은데 왜 결과가 달라졌을까?', 1.6, lines=2)
+    section_bar(doc, '7', '나의 인사이트 카드', '가장 “어?” 했던 것 하나를 골라요', 'B45309')
+    write_box(doc, '내가 발견한 것 + 근거가 된 숫자', 2.4, lines=3)
+    write_box(doc, '다르게 설명할 수도 있는 이유', 1.6, lines=2)
+    write_box(doc, '더 필요한 자료', 0.8, lines=1)
+    write_box(doc, '짝의 반박 하나', 0.8, lines=1, label_note='내 확신:  ☆ ☆ ☆ ☆ ☆')
+
+
 def build_back(doc, n, b):
     """뒷면: 변수 실험실 (3·4차시는 닮은꼴 찾기 포함)"""
+    if b.get('connect'):
+        return build_back_connect(doc)
     p = para(doc, f'{n}차시 뒷면  ' + ('닮은꼴 찾기 + 변수 실험실' if b.get('twin') else '변수 실험실'), size=15, bold=True, color='1E3A8A', space_after=2)
     p.paragraph_format.page_break_before = True
     para(doc, '“예상을 먼저 적고, 변수는 한 번에 하나만 바꾸고, 결론이 바뀌는 순간을 찾는다.”', size=9.5, bold=True, color='0F766E', space_after=5)
@@ -305,9 +327,24 @@ print('서울 시민 한 사람이 1년에',
          verify_q='df_sub.head(3)으로 총승차·총하차·총이용객의 관계를 찾아보세요. 한 번 탄 사람은 몇 번 세어지나요? 서울 인구로 나누는 것은 공정할까요?',
          bonus='더 해 보기: 노트북의 카드 8 — "2026년 이용이 6% 줄었다"는 말도 2026년 데이터가 몇 월까지인지 확인하고 검증해 보세요.',
          final_q='5일 동안 AI에게 맡겨도 되는 일과 내가 끝까지 해야 하는 일은?'),
+    dict(n=6, title='자료를 엮어 바라보기 — 합쳤는데 왜 줄었지?',
+         data_line='사용 데이터: 행정안전부 인구(행정동 17개) + 종로구 반려동물 등록(법정동 83개)',
+         think_q='종로구 **인구 자료**와 **반려동물 자료**를 합쳐 "인구 100명당 반려동물 수"를 구하려고 해요. 한 자료는 행정동, 다른 자료는 법정동으로 되어 있어요. 어떤 순서로 이어야 할까요? 잘 이어졌는지는 무엇을 세어 보면 알 수 있을까요?',
+         think_hint='(같은 이름이면 같은 동네일까?)',
+         ask='종로구 인구랑 반려동물 자료를 합쳐서 인구 100명당 반려동물 수를 구해 줘',
+         code="""# people: 행정동 17개의 인구 / animals: 법정동 83개의 반려동물
+merged = people.merge(animals, left_on='동', right_on='법정동명')
+merged['100명당'] = merged['등록동물수(마리)'] / merged['인구'] * 100
+merged = merged.sort_values('100명당')
+print(merged[['동', '인구', '등록동물수(마리)', '100명당']])""",
+         predict_q='몇 개 동네가 나올까?', predict_note='(17개? 83개? 다른 수?)',
+         verify_q='합치기 전 반려동물은 11,562마리였어요. 합친 뒤에는 몇 마리인가요? 9천 명 넘게 사는 교남동에 반려동물이 3마리라는 결과가 말이 되나요?',
+         bonus='더 해 보기: 우리 학교가 있는 필운동의 반려동물은 어느 행정동에 더해졌어야 할까요?',
+         final_q='두 자료를 합친 뒤 내가 항상 확인할 것 한 가지는?'),
 ]
 
 BACKS = {
+    6: dict(connect=True),
     1: dict(title='폭염의 기준은 누가 정할까?', q="기준을 바꿔도 '더워졌다'는 결론은 그대로일까?",
             vars='COLUMN(어떤 기온) · LIMIT(기준 온도) · DIRECTION(이상/이하) · SPLIT_YEAR(최근의 시작)',
             think="뉴스에서 '폭염이 늘었다'고 할 때, 기사에 꼭 밝혀야 할 변수는 무엇일까요?"),
