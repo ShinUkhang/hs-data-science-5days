@@ -37,6 +37,7 @@ const LESSONS = [
     lessonDoc: 'lessons/lesson-01-temperature-thinking.md',
     worksheetDoc: 'worksheets/01_사고력활동지_1차시_기온탐색.md',
     aiCards: '카드 1 가장 더웠던 날 · 카드 9 가장 추웠던 날 · 카드 2 폭염일수 비교',
+    lab: "폭염의 기준은 누가 정할까? 기준을 바꿔도 '더워졌다'는 결론은 그대로일까?",
     timeline: [
       { time: '도입 (15분)', desc: '언플러그드: 5일치 기온에서 포스트잇 2장으로 최댓값 찾는 알고리즘 언어화' },
       { time: '전개 1 (30분)', desc: 'PRIMM(P-R-I): 문자열 vs 숫자 비교, 실제 기상청 결측치(2017-10-12·2022-08-08 폭우일) 방어 코드' },
@@ -46,20 +47,21 @@ const LESSONS = [
   },
   {
     num: '2차시 · 100분',
-    title: '숫자를 그림으로 번역하기 — 내 생일 기온 · 관측소 지도 · 나만의 날씨',
-    book: '모두의 데이터 분석 UNIT 04~06 + 지도 연계',
+    title: '숫자를 그림으로 번역하기 — 내 생일 기온과 나만의 날씨',
+    book: '모두의 데이터 분석 UNIT 04~06',
     principle: '추상화와 시각적 인코딩(추세·분포·이상치) · y축 착시 경계 · 내 생각 더하기',
-    python: '빈 리스트 append(), split("-"), matplotlib, folium 위치 지도',
+    python: '빈 리스트 append(), split("-"), matplotlib',
     standard: '[12데과02-02], [12데과02-04]',
     studentNb: 'notebooks/student/02_내생일기온_시각화스토리_학생용.ipynb',
     teacherNb: 'notebooks/teacher/02_내생일기온_시각화스토리_정답.ipynb',
     lessonDoc: 'lessons/lesson-02-visualization-story.md',
     worksheetDoc: 'worksheets/02_사고력활동지_2차시_시각화해석.md',
     aiCards: '카드 3 광복절 기온은 꾸준히 올랐을까?',
+    lab: "같은 데이터, 다른 이야기 무엇을 고르고 어떻게 그리느냐에 따라 이야기가 달라질까?",
     timeline: [
       { time: '도입 (15분)', desc: '언플러그드: 연평균 15℃인 두 도시의 함정 + 질문 목적별 그래프 선택 퀴즈' },
       { time: '전개 1 (30분)', desc: 'PRIMM(P-R-I): split("-") 예측, Colab 한글 폰트, 최근 10년 광복절 실제 기온 추세' },
-      { time: '전개 2 (35분)', desc: 'PRIMM(M-M): 내 생일 10년 기온 + 1월 vs 8월 히스토그램 + 12개월 상자그림 + 관측소 지도 & 내 기준 쾌적한 날' },
+      { time: '전개 2 (35분)', desc: 'PRIMM(M-M): 내 생일 10년 기온 + 1월 vs 8월 히스토그램 + 12개월 상자그림 + 내 기준 쾌적한 날' },
       { time: '정리 (10분)', desc: '실제 광복절 데이터로 체험하는 y축 착시 실험 + 비판적 시각 문해력 토의' }
     ]
   },
@@ -75,6 +77,7 @@ const LESSONS = [
     lessonDoc: 'lessons/lesson-03-population-structure.md',
     worksheetDoc: 'worksheets/03_사고력활동지_3차시_인구비교.md',
     aiCards: '카드 4 전국 고령화율 TOP 5 · 카드 5 사직동 고령 비율',
+    lab: "어느 동네가 더 '젊은' 동네일까? 사람 수로 볼 때와 비율로 볼 때, 이기는 동네가 바뀔까?",
     timeline: [
       { time: '도입 (15분)', desc: '언플러그드: 동탄4동(4.9%) vs 해남 현산면(54.9%) 65세 이상 인구 착시 깨기' },
       { time: '전개 1 (30분)', desc: 'PRIMM(P-R-I): 전국 3,922개 동네 검색, 배화여고 소재 종로구 사직동(23.1%) 항아리 그래프' },
@@ -94,6 +97,7 @@ const LESSONS = [
     lessonDoc: 'lessons/lesson-04-subway-patterns.md',
     worksheetDoc: 'worksheets/04_사고력활동지_4차시_지하철패턴.md',
     aiCards: '카드 6 환승역 합치기',
+    lab: "'가장 많이 성장한 역'은 하나일까? 기준 연도와 최소 이용객을 바꾸면 1위 역도 바뀔까?",
     timeline: [
       { time: '도입 (15분)', desc: '언플러그드: 배화여고 앞 경복궁(86.8%) vs 한 정거장 옆 독립문(52.5%) 추리' },
       { time: '전개 1 (30분)', desc: 'Part 1 (2026-11): 환승역 dict 합산으로 08시 하차 2~5위(시청·서울역·여의도·선릉) 전원 교체!' },
@@ -113,6 +117,7 @@ const LESSONS = [
     lessonDoc: 'lessons/lesson-05-mini-project-and-beyond.md',
     worksheetDoc: 'worksheets/05_PPDAC_미니프로젝트_기획서_및_루브릭.md',
     aiCards: '카드 7 2015년 지하철 이용객은 몇 명? · 카드 8 2026년에 이용이 줄었을까?',
+    lab: "'반려동물 1등 동네'를 뽑는 기준 기준을 바꾸면 1등 동네도 바뀔까? 그렇다면 어떤 기준이 가장 공정할까?",
     timeline: [
       { time: '도입 (15분)', desc: '언플러그드: 소표본 착시(공평동 소유자 1명) & 법정동(83개) vs 행정동(17개) 통합 발상' },
       { time: '전개 1 (30분)', desc: '종로구 필운동·서촌 반려동물 분석 + 종로구 [고령화율 지도 vs 100명당 반려동물 지도] 레이어 비교 & 내 추천 동네!' },
@@ -206,6 +211,12 @@ function renderLesson(index) {
       <strong>🤖 제미나이 코드 검증 카드</strong>
       <p>${l.aiCards}</p>
       <span>제미나이가 제시한 코드를 실행 전에 예측하고, 직접 실행해 맞는지 틀렸는지 근거와 함께 판단해 보세요. 카드는 학생용 Colab의 해당 실습 바로 아래에 있습니다.</span>
+    </div>
+
+    <div class="ai-cards">
+      <strong>🎛️ 변수 실험실</strong>
+      <p>${l.lab}</p>
+      <span>코드를 고치지 않고 입력칸에서 값을 골라 보세요. 예상하고, 변수 하나만 바꾸고, 쌓인 실험 기록을 비교하며 결론이 언제 바뀌는지 찾아봅니다.</span>
     </div>
 
     <div class="lp-links">
