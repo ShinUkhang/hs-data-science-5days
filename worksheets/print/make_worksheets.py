@@ -2,7 +2,7 @@ import sys, os
 from docx import Document
 from docx.shared import Pt, Cm, RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH
-from docx.enum.table import WD_ROW_HEIGHT_RULE, WD_TABLE_ALIGNMENT
+from docx.enum.table import WD_ROW_HEIGHT_RULE, WD_CELL_VERTICAL_ALIGNMENT
 from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
 
@@ -67,9 +67,9 @@ def first_para(cell):
 
 
 def section_bar(doc, num, title, sub, color):
-    t = doc.add_table(rows=1, cols=1); t.alignment = WD_TABLE_ALIGNMENT.CENTER
+    t = doc.add_table(rows=1, cols=1)
     c = t.rows[0].cells[0]; shade(c, color)
-    p = first_para(c)
+    p = first_para(c); p.paragraph_format.space_before = Pt(2)   # 글자 윗부분이 잘리지 않게
     add_runs(p, f'{num}  {title}', size=11, bold=True, color='FFFFFF')
     r = p.add_run(f'   {sub}'); set_font(r, FONT, 8.5, False, 'FFFFFF')
     spacer(doc, 2)
@@ -106,7 +106,7 @@ def code_box(doc, code):
     t = doc.add_table(rows=1, cols=1); borders(t, 'C9A227', inside=False)
     c = t.rows[0].cells[0]; shade(c, 'FFF8E1')
     lines = code.strip('\n').split('\n')
-    p = first_para(c)
+    p = first_para(c); p.paragraph_format.space_before = Pt(2)
     for i, line in enumerate(lines):
         if i: p = c.add_paragraph(); p.paragraph_format.space_after = Pt(0)
         p.paragraph_format.line_spacing = 1.0
@@ -130,7 +130,53 @@ def check_line(doc, text):
     para(doc, text, size=9.5, space_after=3)
 
 
-def build(n, title, data_line, think_q, think_hint, ask, code, predict_q, predict_note, verify_q, bonus, final_q):
+def grid(doc, widths, head, rows, height_cm, size=10):
+    """표: 머리줄 + 적는 칸. rows의 각 줄은 미리 채울 글자 목록(빈칸은 '')."""
+    t = doc.add_table(rows=1 + len(rows), cols=len(widths)); borders(t, 'AAAAAA'); t.autofit = False
+    for i, line in enumerate([head] + rows):
+        row = t.rows[i]
+        if i:
+            row.height = Cm(height_cm); row.height_rule = WD_ROW_HEIGHT_RULE.EXACTLY
+        for j, w in enumerate(widths):
+            c = row.cells[j]; c.width = Cm(w); c.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
+            if i == 0: shade(c, 'F1F5F9')
+            add_runs(first_para(c), line[j], size=size, bold=(i == 0))
+    for j, w in enumerate(widths):
+        t.columns[j].width = Cm(w)
+    spacer(doc, 5)
+
+
+def build_back(doc, n, b):
+    """뒷면: 변수 실험실 (3·4차시는 닮은꼴 찾기 포함)"""
+    p = para(doc, f'{n}차시 뒷면  ' + ('닮은꼴 찾기 + 변수 실험실' if b.get('twin') else '변수 실험실'), size=15, bold=True, color='1E3A8A', space_after=2)
+    p.paragraph_format.page_break_before = True
+    para(doc, '“예상을 먼저 적고, 변수는 한 번에 하나만 바꾸고, 결론이 바뀌는 순간을 찾는다.”', size=9.5, bold=True, color='0F766E', space_after=5)
+    tw = b.get('twin')
+    if tw:
+        section_bar(doc, '5', '닮은꼴 찾기', tw['sub'], 'BE185D')
+        para(doc, '**손으로 먼저:** A = [10, 20, 40],  B = [100, 200, 400],  C = [40, 20, 10]을 각각 **가장 큰 값으로 나누어** 보세요.', size=10, space_after=3)
+        para(doc, 'A → [ ____ , ____ , ____ ]     B → [ ____ , ____ , ____ ]     C → [ ____ , ____ , ____ ]     A와 닮은 쪽은 ( B / C )', size=10, space_after=6)
+        para(doc, f'**내가 입력한 {tw["what"]}:** ____________________     **가장 닮았을 것 같은 곳(예상):** ____________________', size=10, space_after=5)
+        grid(doc, [5.0, 8.5, 4.5], ['정규화 방법 (NORMALIZE)', f'가장 닮은 {tw["what"]}', '차이 점수'],
+             [['최댓값으로 나누기', '', ''], ['전체 합으로 나누기', '', ''], ['정규화 안 함', '', '']], 0.85)
+        write_box(doc, "'정규화 안 함'일 때, 컴퓨터는 무엇이 비슷한 곳을 찾은 걸까?", 0.9, lines=1)
+        write_box(doc, tw['why'], 1.8, lines=2)
+    section_bar(doc, '6' if tw else '5', '변수 실험실', b['title'], '4338CA')
+    para(doc, f'**큰 질문: {b["q"]}**', size=10.5, space_after=3)
+    para(doc, '바꿀 수 있는 변수:  ' + b['vars'], size=10, space_after=5)
+    k = 4 if tw else 5
+    grid(doc, [1.4, 4.6, 3.0, 4.0, 5.0], ['실험', '바꾼 변수 (하나만!)', '바꾼 값', '내 예상', '실제 결과'],
+         [['1', '처음 값 그대로', '-', '', '']] + [[str(i), '', '', '', ''] for i in range(2, k + 1)], 1.0 if tw else 1.25)
+    if tw:
+        write_box(doc, '결론이 바뀐 순간과 그 이유', 2.4, lines=3)
+    else:
+        write_box(doc, '결론이 바뀐 순간은 언제인가요? (어떤 변수를 무엇에서 무엇으로 바꿨을 때)', 2.7, lines=3)
+        write_box(doc, '왜 바뀌었을까요?', 2.7, lines=3)
+        write_box(doc, b['think'], 3.6, lines=4)
+        write_box(doc, '내 결론 한 문장', 1.8, lines=2, label_note='나는 (변수)를 (값)에서 (값)으로 바꿨더니 … 그래서 … 라고 생각한다.')
+
+
+def build(n, title, data_line, think_q, think_hint, ask, code, predict_q, predict_note, verify_q, bonus, final_q, back):
     doc = Document()
     sec = doc.sections[0]
     sec.page_height = Cm(29.7); sec.page_width = Cm(21.0)
@@ -178,6 +224,8 @@ def build(n, title, data_line, think_q, think_hint, ask, code, predict_q, predic
     section_bar(doc, '4', '오늘의 한 줄', '수업을 마치며 (3분)', '7C3AED')
     write_box(doc, final_q, 1.3, lines=2)
     write_box(doc, 'AI가 없어도 이제 내가 스스로 할 수 있게 된 것', 0.7, lines=1)
+
+    build_back(doc, n, back)
 
     base = os.path.join(OUT, f'{n:02d}_생각기록검증_{n}차시')
     doc.save(base + '.docx')
@@ -259,5 +307,23 @@ print('서울 시민 한 사람이 1년에',
          final_q='5일 동안 AI에게 맡겨도 되는 일과 내가 끝까지 해야 하는 일은?'),
 ]
 
-paths = [build(**s) for s in SHEETS]
+BACKS = {
+    1: dict(title='폭염의 기준은 누가 정할까?', q="기준을 바꿔도 '더워졌다'는 결론은 그대로일까?",
+            vars='COLUMN(어떤 기온) · LIMIT(기준 온도) · DIRECTION(이상/이하) · SPLIT_YEAR(최근의 시작)',
+            think="뉴스에서 '폭염이 늘었다'고 할 때, 기사에 꼭 밝혀야 할 변수는 무엇일까요?"),
+    2: dict(title='같은 데이터, 다른 이야기', q='무엇을 고르고 어떻게 그리느냐에 따라 이야기가 달라질까?',
+            vars='MONTH(월) · DAY(일, 0은 그 달 평균) · COLUMN(어떤 기온) · Y_MIN, Y_MAX(세로축)',
+            think="y축만 바꿨을 때 달라진 것과 달라지지 않은 것은 무엇인가요? 나라면 어떤 y축이 정직할까요?"),
+    3: dict(title="어느 동네가 더 '젊은' 동네일까?", q='사람 수로 볼 때와 비율로 볼 때, 이기는 동네가 바뀔까?',
+            vars='TOWN_A, TOWN_B(두 동네) · AGE_FROM, AGE_TO(나이대) · METHOD(사람 수/비율)',
+            twin=dict(what='동네', sub='우리 동네와 나이 구조가 가장 닮은 동네는? (15분)', why='그래프에서 닮은 나이대와 다른 나이대는? 왜 닮았을까?')),
+    4: dict(title="'가장 많이 성장한 역'은 하나일까?", q='기준 연도와 최소 이용객을 바꾸면 1위 역도 바뀔까?',
+            vars='YEAR_FROM, YEAR_TO(비교할 해) · MIN_RIDERS(최소 이용객, 만 명) · RANK_BY(순위 기준)',
+            twin=dict(what='역', sub='내 역과 하루 리듬이 가장 닮은 역은? (15분)', why='그래프에서 닮은 시간대와 다른 시간대는? 왜 닮았을까?')),
+    5: dict(title="'반려동물 1등 동네'를 뽑는 기준", q='기준을 바꾸면 1등 동네도 바뀔까? 어떤 기준이 가장 공정할까?',
+            vars='RANK_BY(순위 기준) · MIN_OWNERS(최소 소유자 수) · TOP_N(몇 등까지)',
+            think='내 PPDAC 프로젝트에서는 어떤 변수를 바꿔 볼까요? 바꿔도 결론이 같을까요?'),
+}
+
+paths = [build(**s, back=BACKS[s['n']]) for s in SHEETS]
 print('\n'.join(paths))
