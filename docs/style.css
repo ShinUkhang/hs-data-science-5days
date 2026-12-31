@@ -196,6 +196,9 @@ code {
 .footer-links { display: flex; gap: 16px; }
 .footer-links a { color: #93c5fd; text-decoration: none; font-size: 0.9rem; font-weight: 600; }
 .footer-links a:hover { text-decoration: underline; }
+.footer-links { flex-wrap: wrap; align-items: center; }
+.teacher-toggle { background: none; border: 1px solid #475569; border-radius: 8px; color: #cbd5e1; font: inherit; font-size: 0.85rem; padding: 4px 10px; cursor: pointer; }
+.teacher-toggle:hover { border-color: #93c5fd; color: #fff; }
 
 @media (max-width: 860px) {
   .hero-grid, .lp-meta, .tl-grid, .dataset-grid, .framework-grid { grid-template-columns: 1fr; }

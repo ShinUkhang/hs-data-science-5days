@@ -187,7 +187,21 @@ const DATASETS = [
   }
 ];
 
+// 정답 단추는 교사용 보기를 켠 브라우저에서만 나옵니다. 처음 열면 학생 화면입니다.
+const TEACHER_KEY = 'ds5-teacher';
+let teacherMode = false;
+try { teacherMode = localStorage.getItem(TEACHER_KEY) === '1'; } catch (e) { /* 저장소를 못 쓰면 학생 화면 */ }
+let currentLesson = 0;
+
+function setTeacherMode(on) {
+  teacherMode = on;
+  try { localStorage.setItem(TEACHER_KEY, on ? '1' : '0'); } catch (e) { /* 이번 화면에만 적용 */ }
+  renderLesson(currentLesson);
+  renderFooterLinks();
+}
+
 function renderLesson(index) {
+  currentLesson = index;
   const l = LESSONS[index];
   const panel = document.getElementById('lesson-detail');
   panel.innerHTML = `
@@ -198,7 +212,7 @@ function renderLesson(index) {
       </div>
       <div class="lp-actions">
         <a class="btn btn-primary" href="${colabUrl(l.studentNb)}" target="_blank" rel="noopener">👩‍🎓 학생용 Colab 열기</a>
-        <a class="btn btn-teal" href="${colabUrl(l.teacherNb)}" target="_blank" rel="noopener">👨‍🏫 정답 Colab 열기</a>
+        ${teacherMode ? `<a class="btn btn-teal" href="${colabUrl(l.teacherNb)}" target="_blank" rel="noopener">👨‍🏫 정답 Colab 열기</a>` : ''}
       </div>
     </div>
 
@@ -271,7 +285,12 @@ function renderFooterLinks() {
     <a href="https://github.com/${REPO.user}/${REPO.repo}" target="_blank" rel="noopener">GitHub 저장소</a>
     <a href="${githubUrl('pedagogy/theoretical-framework.md')}" target="_blank" rel="noopener">이론적 배경</a>
     <a href="${githubUrl('pedagogy/public-data-guide.md')}" target="_blank" rel="noopener">공공데이터 가이드</a>
+    <button type="button" id="teacher-toggle" class="teacher-toggle" aria-pressed="${teacherMode}">${teacherMode ? '교사용 보기 끄기' : '교사용 보기'}</button>
   `;
+  document.getElementById('teacher-toggle').addEventListener('click', () => {
+    setTeacherMode(!teacherMode);
+    document.getElementById('teacher-toggle').focus();
+  });
 }
 
 document.querySelectorAll('.tab-btn').forEach(btn => {
